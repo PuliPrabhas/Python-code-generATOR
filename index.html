@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Python Code Prompt Generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top left, #eef2ff, #f8fafc 60%);
+            padding: 48px 16px;
+            color: #0f172a;
+        }
+
+        .box {
+            background: #ffffff;
+            max-width: 820px;
+            margin: auto;
+            padding: 36px;
+            border-radius: 20px;
+            box-shadow:
+                0 20px 40px rgba(15, 23, 42, 0.08),
+                0 0 0 1px rgba(99, 102, 241, 0.08);
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+        }
+
+        .header p {
+            margin-top: 6px;
+            font-size: 0.95rem;
+            color: #64748b;
+        }
+
+        /* Sections */
+        .section {
+            margin-top: 32px;
+            padding-top: 28px;
+            border-top: 1px dashed #e5e7eb;
+        }
+
+        .section:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .section-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #4338ca;
+        }
+
+        .helper {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid #d1d5db;
+            font-size: 0.95rem;
+            background: #fafafa;
+            resize: none;
+            min-height: 88px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+            background: #ffffff;
+        }
+
+        button {
+            margin-top: 28px;
+            width: 100%;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            font-size: 1rem;
+            padding: 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 28px rgba(99, 102, 241, 0.4);
+        }
+
+        pre {
+            background: linear-gradient(180deg, #0f172a, #020617);
+            color: #e5e7eb;
+            padding: 18px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #eef2ff;
+            color: #4338ca;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+    <div class="header">
+        <h2>🐍 Python Code Prompt Generator</h2>
+        <p>See how the *way you ask* changes the code you get.</p>
+    </div>
+
+    <!-- USER INPUT -->
+    <div class="section">
+        <div class="section-title">Your idea</div>
+        <p class="helper">Describe the task in plain English, just like explaining to a friend.</p>
+        <textarea id="userInput" placeholder="e.g., check if a number is prime"></textarea>
+    </div>
+
+    <button onclick="generate()">Generate & Compare</button>
+
+    <!-- NAIVE -->
+    <div class="section">
+        <span class="tag">Before</span>
+        <div class="section-title">Naive Prompt</div>
+        <p class="helper">This is a vague way of asking for code.</p>
+        <textarea id="naive"></textarea>
+    </div>
+
+    <!-- ENGINEERED -->
+    <div class="section">
+        <span class="tag">After</span>
+        <div class="section-title">Engineered Prompt</div>
+        <p class="helper">Clear, structured, and designed to guide the AI properly.</p>
+        <textarea id="engineered"></textarea>
+    </div>
+
+    <!-- CODE -->
+    <div class="section">
+        <div class="section-title">Example Python Output</div>
+        <p class="helper">Clean, beginner-friendly code produced by a better prompt.</p>
+        <pre id="code"></pre>
+    </div>
+
+</div>
+
+<script>
+function generate() {
+    const ideaInput = document.getElementById("userInput").value.trim().toLowerCase();
+    const idea = ideaInput || "perform a simple task in python";
+
+    // Naive prompt (always generic)
+    document.getElementById("naive").value =
+        "Write python code for " + idea;
+
+    let engineeredPrompt = "";
+    let code = "";
+
+    // ===== TASK 1: PRIME NUMBER =====
+    if (idea.includes("prime")) {
+
+        engineeredPrompt =
+            "Act as a Python programming tutor. " +
+            "Write a beginner-friendly Python program to check whether a number is prime. " +
+            "Explain the logic step by step using comments. " +
+            "Use a function for better structure and handle invalid input.";
+
+        code = `def is_prime(n):
+    if n <= 1:
+        return False
+
+    for i in range(2, n):
+        if n % i == 0:
+            return False
+
+    return True
+
+
+num = int(input("Enter a number: "))
+
+if is_prime(num):
+    print("Prime number")
+else:
+    print("Not a prime number")`;
+    }
+
+    // ===== TASK 2: EVEN / ODD =====
+    else if (idea.includes("even") || idea.includes("odd")) {
+
+        engineeredPrompt =
+            "Act as a Python tutor. " +
+            "Write a very simple and clear Python program to check whether a number is even or odd. " +
+            "Avoid unnecessary complexity and explain the condition using comments.";
+
+        code = `num = int(input("Enter a number: "))
+
+if num % 2 == 0:
+    print("Even number")
+else:
+    print("Odd number")`;
+    }
+
+    // ===== TASK 3: SUM OF NUMBERS =====
+    else if (idea.includes("sum")) {
+
+        engineeredPrompt =
+            "Act as a Python instructor. " +
+            "Write a clean Python program to calculate the sum of multiple numbers. " +
+            "Use a loop, meaningful variable names, and explain each step with comments.";
+
+        code = `n = int(input("How many numbers? "))
+total = 0
+
+for i in range(n):
+    value = int(input("Enter number: "))
+    total += value
+
+print("Sum =", total)`;
+    }
+
+    // ===== FALLBACK =====
+    else {
+
+        engineeredPrompt =
+            "Act as a Python mentor. " +
+            "Write a simple beginner-level Python program with clear output and comments.";
+
+        code = `print("Hello, World!")
+print("This is a simple Python program.")`;
+    }
+
+    document.getElementById("engineered").value = engineeredPrompt;
+    document.getElementById("code").textContent = code;
+}
+</script>
+
+
+
+</body>
+</html>
